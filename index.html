@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بيان ترع هندسة المنشاة — لوحة المتابعة والرد على الشكاوى</title>
+  <style>
+    :root {
+      --bg: #f3f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #0f4c81;
+      --primary-light: #1e6bb8;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --indigo: #4f46e5;
+      --indigo-soft: #e0e7ff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0b3963 0%, #0f4c81 55%, #0d9488 100%);
+      color: #fff;
+      padding: 2rem 1.5rem 2.6rem;
+      box-shadow: 0 4px 16px rgba(11, 57, 99, 0.18);
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .header-title h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.25rem;
+    }
+
+    .header-title p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.95rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 0.6rem 1.1rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.18s ease;
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #0f766e;
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    main {
+      padding: 0 1.5rem 3rem;
+      margin-top: -1.4rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .kpi-card.accent::before { background: var(--accent); }
+    .kpi-card.amber::before { background: var(--amber); }
+    .kpi-card.indigo::before { background: var(--indigo); }
+
+    .kpi-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 1.35rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .complaint-panel {
+      border-top: 4px solid var(--accent);
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .complaint-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .complaint-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.32rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--surface-alt);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .sector-info-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.85rem;
+      color: #0c4a6e;
+      margin-top: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .sector-info-box strong {
+      color: #0369a1;
+    }
+
+    .rotation-status-pill {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .status-active {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-idle {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .status-winter {
+      background: #e0e7ff;
+      color: #3730a3;
+      border: 1px solid #a5b4fc;
+    }
+
+    .reply-box-wrapper {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .reply-textarea {
+      width: 100%;
+      min-height: 295px;
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.85;
+      color: #0f172a;
+      resize: vertical;
+    }
+
+    .reply-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .copy-toast {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      align-self: center;
+      margin-left: auto;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .copy-toast.show {
+      opacity: 1;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr auto;
+      gap: 0.85rem;
+      align-items: end;
+    }
+
+    @media (max-width: 960px) {
+      .filters-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .filters-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .charts-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .bar-item {
+      display: grid;
+      grid-template-columns: 130px 1fr 75px;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.86rem;
+    }
+
+    .bar-label {
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-track {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .bar-val {
+      text-align: left;
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: right;
+    }
+
+    thead th {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 800;
+      padding: 0.8rem 0.75rem;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 0.72rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-left: 0.25rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .badge-deg { background: #e0f2fe; color: #0369a1; }
+    .badge-cover { background: var(--amber-soft); color: #b45309; }
+    .badge-rehab { background: var(--accent-soft); color: #0f766e; }
+    .badge-struct { background: var(--indigo-soft); color: #4338ca; }
+    .badge-shift { background: #fce7f3; color: #9d174d; }
+
+    .note-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 980px;
+      max-height: 90vh;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1.1rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 1.35rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .detail-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+      background: var(--surface-alt);
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .detail-item span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .detail-item strong {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .sub-block h3 {
+      font-size: 0.98rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      border-right: 3px solid var(--accent);
+      padding-right: 0.5rem;
+    }
+
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 0.5rem 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media print {
+      header { background: #0f4c81 !important; -webkit-print-color-adjust: exact; }
+      .header-actions, .filters-panel, .btn-detail, .reply-actions { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-top">
+      <div class="header-title">
+        <h1>بيان ترع هندسة المنشاة</h1>
+        <p>لوحة متابعة بيانات الترع والقطاعات الهندسية وصياغة الردود الرسمية على الشكاوى (مناوبات 2026 و 2027)</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-light" id="exportCsvBtn">تصدير النتائج CSV</button>
+        <button class="btn btn-light" onclick="window.print()">طباعة الصفحة</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPIs -->
+    <section class="kpi-grid" aria-label="المؤشرات الرئيسية">
+      <div class="kpi-card">
+        <span class="kpi-label">عدد الترع المعروضة</span>
+        <span class="kpi-value" id="kpiCount">72</span>
+        <span class="kpi-sub">من إجمالي 72 ترعة بالهندسة</span>
+      </div>
+      <div class="kpi-card accent">
+        <span class="kpi-label">إجمالي الأطوال</span>
+        <span class="kpi-value" id="kpiLength">209.48 كم</span>
+        <span class="kpi-sub" id="kpiAvgLength">متوسط الطول: 2.91 كم</span>
+      </div>
+      <div class="kpi-card amber">
+        <span class="kpi-label">إجمالي أطوال التغطيات</span>
+        <span class="kpi-value" id="kpiCover">2,573 م</span>
+        <span class="kpi-sub" id="kpiCoverCount">موزعة على قطاعات فرعية</span>
+      </div>
+      <div class="kpi-card indigo">
+        <span class="kpi-label">إجمالي أطوال التأهيل</span>
+        <span class="kpi-value" id="kpiRehab">10,430 م</span>
+        <span class="kpi-sub" id="kpiRehabKm">ما يعادل 10.43 كم</span>
+      </div>
+    </section>
+
+    <!-- Complaint Reply Generator -->
+    <section class="panel complaint-panel" aria-label="صياغة الرد على الشكاوى">
+      <div class="section-title">
+        <span>نموذج صياغة الرد على الشكاوى (مربوط ببيانات الترع وجدول المناوبات الثلاثية 2026 و 2027)</span>
+        <span style="font-size:0.82rem; color:var(--accent); font-weight:700;">تحديث تلقائي للأدوار والمواعيد عبر 2026–2027</span>
+      </div>
+      <div class="complaint-layout">
+        <div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="compCanalSelect">الترعة محل الشكوى (72 ترعة)</label>
+              <select id="compCanalSelect"></select>
+            </div>
+            <div class="field">
+              <label for="compKmInput">موقع الشكوى (بالكيلومتر)</label>
+              <input type="text" id="compKmInput" value="0.500" placeholder="مثال: 0.500 أو الفم" />
+            </div>
+            <div class="field">
+              <label for="compNameInput">مقدم الشكوى</label>
+              <input type="text" id="compNameInput" placeholder="اكتب اسم مقدم الشكوى..." />
+            </div>
+            <div class="field">
+              <label for="compVillageInput">الناحية / القرية</label>
+              <input type="text" id="compVillageInput" placeholder="اكتب الناحية..." />
+            </div>
+            <div class="field full-span">
+              <label for="compSubjectInput">موضوع التضرر (يتضرر فيها من...)</label>
+              <input type="text" id="compSubjectInput" value="عدم وصول مياه الري إلى أرضه الزراعية" placeholder="مثال: عدم وصول مياه الري..." />
+            </div>
+            <div class="field">
+              <label for="compLetterSelect">دور العمالة (حرف المناوبة)</label>
+              <select id="compLetterSelect">
+                <option value="أ">حرف أ</option>
+                <option value="ب">حرف ب</option>
+                <option value="ج">حرف ج</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="compRefDateInput">تاريخ المعاينة / الرد (2026 أو 2027)</label>
+              <input type="date" id="compRefDateInput" min="2026-01-01" max="2027-12-31" />
+            </div>
+            <div class="field">
+              <label for="compPrevFrom">دور العمالة السابق — من غروب</label>
+              <input type="text" id="compPrevFrom" />
+            </div>
+            <div class="field">
+              <label for="compPrevTo">دور العمالة السابق — إلى غروب</label>
+              <input type="text" id="compPrevTo" />
+            </div>
+            <div class="field">
+              <label for="compNextFrom">دور العمالة القادم — يبدأ من غروب</label>
+              <input type="text" id="compNextFrom" />
+            </div>
+            <div class="field">
+              <label for="compNextTo">دور العمالة القادم — ينتهي غروب</label>
+              <input type="text" id="compNextTo" />
+            </div>
+          </div>
+          <div class="sector-info-box" id="sectorInfoBox"></div>
+        </div>
+
+        <div class="reply-box-wrapper">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="color:var(--primary); font-size:0.95rem;">نص الرد الرسمي الجاهز:</strong>
+            <button class="btn btn-sm btn-primary" type="button" id="useCanalBtn">تحديث نص الرد</button>
+          </div>
+          <textarea id="replyOutput" class="reply-textarea" aria-label="نص الرد على الشكوى"></textarea>
+          <div class="reply-actions">
+            <span class="copy-toast" id="copyToast">تم نسخ نص الرد إلى الحافظة ✓</span>
+            <button class="btn btn-accent" type="button" id="copyReplyBtn">نسخ نص الرد</button>
+            <button class="btn btn-primary" type="button" id="printReplyBtn">طباعة الرد فقط</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts-row">
+      <div class="panel">
+        <div class="section-title">
+          <span>توزيع الأطوال حسب درجة التفريع</span>
+        </div>
+        <div class="bar-list" id="degreeChart"></div>
+      </div>
+      <div class="panel">
+        <div class="section-title">
+          <span>أطول 6 ترع في النطاق المحدد (كم)</span>
+        </div>
+        <div class="bar-list" id="topCanalsChart"></div>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="panel filters-panel">
+      <div class="filters-grid">
+        <div class="field">
+          <label for="searchInput">بحث باسم الترعة أو المصدر أو الحجوزات</label>
+          <input type="search" id="searchInput" placeholder="مثال: الكوامل، العنبرية، الحاكمي، حجز..." />
+        </div>
+        <div class="field">
+          <label for="degreeFilter">درجة التفريع</label>
+          <select id="degreeFilter">
+            <option value="all">جميع الدرجات</option>
+            <option value="1">الدرجة 1</option>
+            <option value="2">الدرجة 2</option>
+            <option value="3">الدرجة 3</option>
+            <option value="4">الدرجة 4</option>
+            <option value="5">الدرجة 5</option>
+            <option value="6">الدرجة 6</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="workFilter">حالة الأعمال والمنشآت</label>
+          <select id="workFilter">
+            <option value="all">الكل</option>
+            <option value="covers">بها تغطيات</option>
+            <option value="rehab">بها أعمال تأهيل</option>
+            <option value="structures">عليها حجوزات / سحارات</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sortSelect">ترتيب حسب</label>
+          <select id="sortSelect">
+            <option value="id-asc">المسلسل (1 → 72)</option>
+            <option value="length-desc">الأطول أولاً</option>
+            <option value="length-asc">الأقصر أولاً</option>
+            <option value="area-desc">الأكبر زماماً</option>
+            <option value="name-asc">الاسم (أبجدي)</option>
+          </select>
+        </div>
+        <div>
+          <button class="btn btn-primary" id="resetBtn">إعادة ضبط</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Table -->
+    <section class="panel">
+      <div class="section-title">
+        <span>جدول بيانات الترع التفصيلي</span>
+        <span style="font-size:0.83rem; color:var(--muted); font-weight:600;" id="resultCountText">عرض 72 ترعة</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>م</th>
+              <th>اسم الترعة</th>
+              <th>الطول (كم)</th>
+              <th>المصدر</th>
+              <th>الزمام (فدان)</th>
+              <th>درجة التفريع</th>
+              <th>دور العمالة</th>
+              <th>الأعمال والمنشآت</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="canalsTbody"></tbody>
+        </table>
+      </div>
+      <div class="note-box">
+        <strong>ملاحظة فنية من واقع الملفات:</strong> تم ربط أحرف المناوبة المحددة في ملف الإكسل (الكوامل: <code>أ</code>، البلينا: <code>ب</code>، الحاكمي: <code>ب</code>، سيالة جزيرة المنتصر: <code>ج</code>، نجع حمادي الغربية: <code>أ</code>)، مع إمكانية اختيار أي حرف يدوياً لأي ترعة أخرى. كما يبدأ نظام المناوبات الثلاثية لعام 2027 اعتباراً من غروب <strong>31 يناير 2027</strong> وفق القرار الإداري رقم 99 لسنة 2026 للسدة الشتوية (9 يناير – 31 يناير 2027).
+      </div>
+    </section>
+  </main>
+
+  <!-- Canal Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">تفاصيل الترعة</h2>
+        <button class="close-btn" id="closeModalBtn" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    تم إعداد هذه الواجهة التفاعلية بناءً على بيانات ترع هندسة المنشاة وجدولي المناوبات الثلاثية 2026 و 2027 (إدارة ري سوهاج)
+  </footer>
+
+  <script>
+    const CANALS_DATA = [{"id":1,"name":"الكوامل","length":16.8,"source":"الكسرة ( 39.500 )","area":15290.0,"degree":2,"structures":"حجز 2.150 / 5.660 / 11.300 / 14.650","ornik":[{"from":"الفم","to":2.15,"width":9,"level":59.55,"slope":5,"sides":"1/1"},{"from":2.15,"to":5.65,"width":7,"level":59.44,"slope":10,"sides":"1/1"},{"from":5.65,"to":7.685,"width":7,"level":59.04,"slope":5,"sides":"1/1"},{"from":7.685,"to":8.77,"width":6,"level":58.9,"slope":0,"sides":"1/1"},{"from":8.77,"to":10,"width":6,"level":58.9,"slope":5,"sides":"1/1"},{"from":10,"to":11.3,"width":6,"level":58.85,"slope":5,"sides":"1/1"},{"from":11.3,"to":13.3,"width":5,"level":58.77,"slope":5,"sides":"1/1"},{"from":13.3,"to":14.65,"width":4,"level":58.67,"slope":5,"sides":"1/1"},{"from":14.65,"to":16.8,"width":2,"level":58.62,"slope":20,"sides":"1/1"}],"exprop":[{"from":"الفم","to":2.15,"right":17.5,"left":19.5,"total":37},{"from":2.15,"to":5.66,"right":8,"left":29,"total":37},{"from":5.66,"to":8.77,"right":17.5,"left":19.5,"total":37},{"from":8.77,"to":11.3,"right":8,"left":26,"total":34},{"from":11.3,"to":14.65,"right":15.5,"left":17.5,"total":33},{"from":14.65,"to":17.625,"right":12.5,"left":14.5,"total":27},{"from":17.625,"to":"النهاية","right":7.5,"left":11.5,"total":19}],"covers":[],"rehab":[{"from":14,"to":14.75,"len":750,"width":5}],"shift":"أ"},{"id":2,"name":"الفارة","length":10.88,"source":"الكوامل ( 2.140 )","area":6430.0,"degree":3,"structures":"حجز 4.200  / 8.500","ornik":[{"from":"الفم","to":0.92,"width":6,"level":59.3,"slope":6,"sides":"1/1"},{"from":0.92,"to":2.975,"width":5,"level":59.45,"slope":6,"sides":"1/1"},{"from":2.975,"to":4.2,"width":5,"level":59.13,"slope":0,"sides":"1/1"},{"from":4.2,"to":6.715,"width":5,"level":59.25,"slope":0,"sides":"1/1"},{"from":6.715,"to":8.5,"width":4,"level":59.25,"slope":0,"sides":"1/1"},{"from":8.5,"to":10.88,"width":2,"level":59.09,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":1,"right":25.5,"left":23.5,"total":49},{"from":1,"to":3,"right":17.5,"left":14.5,"total":32},{"from":3,"to":4.8,"right":15.5,"left":13.5,"total":29},{"from":4.8,"to":6.65,"right":20,"left":18,"total":38},{"from":6.65,"to":7.3,"right":18,"left":16,"total":34},{"from":7.3,"to":8.5,"right":15,"left":13,"total":28},{"from":8.5,"to":9.8,"right":11,"left":15,"total":26},{"from":9.8,"to":10.88,"right":9.5,"left":3.5,"total":13}],"covers":[],"rehab":[],"shift":"أ"},{"id":3,"name":"الشجرة","length":2.33,"source":"الكوامل ( 3.815 )","area":600.0,"degree":3,"structures":null,"ornik":[{"from":"الفم","to":2.33,"width":2,"level":60.1,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":2.33,"right":8.5,"left":8.5,"total":17}],"covers":[],"rehab":[],"shift":"أ"},{"id":4,"name":"الزوك","length":2.1,"source":"الكوامل ( 5.650 )","area":660.0,"degree":3,"structures":null,"ornik":[{"from":"الفم","to":2.1,"width":1.5,"level":60,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":2.1,"right":8.5,"left":3.5,"total":12}],"covers":[],"rehab":[],"shift":"أ"},{"id":5,"name":"كوم بدار","length":1.6,"source":"الكوامل ( 7.685 )","area":600.0,"degree":3,"structures":null,"ornik":[{"from":"الفم","to":1.6,"width":1.5,"level":59.6,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":1.6,"right":7.5,"left":7.5,"total":15}],"covers":[],"rehab":[],"shift":"أ"},{"id":6,"name":"ناصر","length":1.58,"source":"الكوامل ( 8.770 )","area":410.0,"degree":3,"structures":null,"ornik":[{"from":"الفم","to":1.58,"width":1.5,"level":59.6,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":1.58,"right":7.5,"left":7.5,"total":15}],"covers":[],"rehab":[],"shift":"أ"},{"id":7,"name":"الحريزات","length":2.1,"source":"الكوامل ( 10.215 )","area":830.0,"degree":3,"structures":null,"ornik":[{"from":"الفم","to":2.1,"width":2,"level":59.5,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":1,"right":4,"left":10,"total":14},{"from":1,"to":2.1,"right":4,"left":10,"total":14}],"covers":[],"rehab":[],"shift":"أ"},{"id":8,"name":"الصلعا","length":4.65,"source":"الكوامل ( 11.135 )","area":1000.0,"degree":3,"structures":null,"ornik":[{"from":"الفم","to":4.65,"width":1.5,"level":59.15,"slope":5,"sides":"1/1"}],"exprop":[{"from":"الفم","to":0.9,"right":10,"left":10,"total":20},{"from":0.9,"to":1.95,"right":9,"left":9,"total":18},{"from":1.95,"to":4.65,"right":8,"left":8,"total":16}],"covers":[],"rehab":[],"shift":"أ"},{"id":9,"name":"يوسف","length":5.7,"source":"الكوامل ( 13.370 )","area":1500.0,"degree":3,"structures":null,"ornik":[{"from":"الفم","to":1.5,"width":4,"level":59.05,"slope":5,"sides":"1/1"},{"from":1.5,"to":3.5,"width":3,"level":58.98,"slope":5,"sides":"1/1"},{"from":3.5,"to":5.7,"width":2,"level":58.89,"slope":5,"sides":"1/1"}],"exprop":[{"from":"الفم","to":1.5,"right":11.5,"left":11.5,"total":23},{"from":1.5,"to":3.9,"right":9.5,"left":9.5,"total":19},{"from":3.9,"to":4.5,"right":8,"left":8,"total":16},{"from":4.5,"to":5.7,"right":9.5,"left":9.5,"total":19}],"covers":[],"rehab":[],"shift":"أ"},{"id":10,"name":"ترعة المحامدة","length":5.8,"source":"الكوامل ( 14.640 )","area":2620.0,"degree":3,"structures":"حجز 2.900","ornik":[{"from":"الفم","to":1.07,"width":5,"level":58.5,"slope":5,"sides":"1/1"},{"from":1.07,"to":2,"width":4,"level":58.75,"slope":5,"sides":"1/1"},{"from":2,"to":3.9,"width":3,"level":58.7,"slope":5,"sides":"1/1"},{"from":3.9,"to":5.8,"width":1,"level":58.65,"slope":5,"sides":"1/1"}],"exprop":[{"from":"الفم","to":1.1,"right":13.5,"left":15.5,"total":29},{"from":1.1,"to":2.9,"right":12,"left":14,"total":26},{"from":2.9,"to":3.925,"right":12,"left":14,"total":26},{"from":3.925,"to":5.8,"right":10,"left":10,"total":20}],"covers":[],"rehab":[{"from":"الفم","to":1.07,"len":1070,"width":5},{"from":1.07,"to":2,"len":929.9999999999999,"width":4},{"from":2,"to":2.946,"len":946.0000000000002,"width":3},{"from":2.946,"to":3.506,"len":559.9999999999997,"width":2.5},{"from":3.506,"to":3.97,"len":464.0000000000004,"width":2},{"from":3.97,"to":4.407,"len":436.99999999999983,"width":1.5},{"from":4.407,"to":5.8,"len":1392.9999999999998,"width":1}],"shift":"أ"},{"id":11,"name":"ترعة ونينة","length":2.8,"source":"الكوامل ( 16.460 )","area":820.0,"degree":3,"structures":null,"ornik":[{"from":"الفم","to":2.8,"width":2.5,"level":59.2,"slope":5,"sides":"1/1"}],"exprop":[{"from":"الفم","to":0.5,"right":10,"left":6,"total":16},{"from":0.5,"to":1.2,"right":10,"left":10,"total":20},{"from":1.2,"to":3.11,"right":9.5,"left":9.5,"total":19}],"covers":[],"rehab":[],"shift":"أ"},{"id":12,"name":"فرع الجبل","length":1.3,"source":"يوسف ( 3.800 )","area":300.0,"degree":4,"structures":null,"ornik":[{"from":"الفم","to":1.3,"width":1.5,"level":59.5,"slope":5,"sides":"1/1"}],"exprop":[],"covers":[],"rehab":[],"shift":"أ"},{"id":13,"name":"فرع المحامدة","length":1.8,"source":"المحامدة ( 1.070 )","area":500.0,"degree":4,"structures":null,"ornik":[{"from":"الفم","to":1.8,"width":2,"level":59,"slope":0,"sides":"1/1"}],"exprop":[],"covers":[],"rehab":[{"from":"الفم","to":1.8,"len":1800,"width":2}],"shift":"أ"},{"id":14,"name":"فرع حمد","length":1.5,"source":"المحامدة ( 3.925 )","area":300.0,"degree":4,"structures":null,"ornik":[{"from":"الفم","to":1.5,"width":1.5,"level":59,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":1.5,"right":9,"left":9,"total":18}],"covers":[{"from":1.38,"to":1.5,"len":120,"openings":1,"syphon":"ــ","pipes":1}],"rehab":[{"from":"الفم","to":0.9,"len":900,"width":1.5}],"shift":"أ"},{"id":15,"name":"ترعة الشواولة","length":5.69,"source":"الفارة ( 0.900 )","area":1200.0,"degree":4,"structures":null,"ornik":[{"from":"الفم","to":2,"width":2.5,"level":60.1,"slope":3,"sides":"1/1"},{"from":2,"to":3.1,"width":2,"level":60.04,"slope":3,"sides":"1/1"},{"from":3.1,"to":5.69,"width":2,"level":59.9,"slope":0,"sides":"1/1"}],"exprop":[{"from":"الفم","to":2,"right":12.5,"left":14.5,"total":27},{"from":2,"to":4,"right":10,"left":12,"total":22},{"from":4,"to":5.69,"right":9,"left":11,"total":20}],"covers":[],"rehab":[],"shift":"أ"},{"id":16,"name":"ترعة الناحية","length":1.55,"source":"الفارة ( 6.420 )","area":610.0,"degree":4,"structures":null,"ornik":[{"from":"الفم","to":1.55,"width":1.5,"level":59.5,"slope":0,"sides":"1/1"}],"exprop":[{"from":"الفم","to":0.8,"right":9.5,"left":9.5,"total":19},{"from":0.8,"to":1.55,"right":8,"left":8,"total":16}],"covers":[],"rehab":[],"shift":"أ"},{"id":17,"name":"ترعة هارون","length":1.03,"source":"الفارة ( 6.750 )","area":510.0,"degree":4,"structures":null,"ornik":[{"from":"الفم","to":1.03,"width":1,"level":59.5,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":0.5,"right":8.5,"left":8.5,"total":17},{"from":0.5,"to":1.03,"right":7.5,"left":7.5,"total":15}],"covers":[],"rehab":[],"shift":"أ"},{"id":18,"name":"اولاد غريب","length":1.38,"source":"الفارة ( 8.400 )","area":630.0,"degree":4,"structures":null,"ornik":[{"from":"الفم","to":1.38,"width":1.5,"level":59.3,"slope":0,"sides":"1/1"}],"exprop":[{"from":"الفم","to":0.5,"right":8,"left":8,"total":16},{"from":0.5,"to":1.6,"right":7.5,"left":7.5,"total":15}],"covers":[],"rehab":[],"shift":"أ"},{"id":19,"name":"بدار","length":1.6,"source":"الفارة ( 8.490 )","area":670.0,"degree":4,"structures":null,"ornik":[{"from":"الفم","to":1.6,"width":1,"level":59.4,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":0.7,"right":8,"left":8,"total":16},{"from":0.7,"to":1.6,"right":7.5,"left":7.5,"total":15}],"covers":[],"rehab":[],"shift":"أ"},{"id":20,"name":"الهجارسة","length":1.16,"source":"الفارة ( 9.850 )","area":500.0,"degree":4,"structures":null,"ornik":[{"from":"الفم","to":1.16,"width":1.5,"level":59.4,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":1.16,"right":2.5,"left":8.5,"total":11}],"covers":[],"rehab":[],"shift":"أ"},{"id":21,"name":"البلينا","length":14.8,"source":null,"area":11.4,"degree":2,"structures":"حجز 42.720","ornik":[{"from":31.7,"to":42.84,"width":5,"level":60.5,"slope":10,"sides":"1/1"},{"from":42.84,"to":46.5,"width":5,"level":60.5,"slope":5,"sides":"1/1"}],"exprop":[{"from":41.36,"to":42.7,"right":18.5,"left":18.5,"total":37},{"from":42.7,"to":46.5,"right":12,"left":14,"total":26}],"covers":[],"rehab":[],"shift":"ب"},{"id":22,"name":"الحامدية","length":2.56,"source":"البلينا ( 42.200 )","area":800.0,"degree":3,"structures":null,"ornik":[{"from":"الفم","to":2.56,"width":1,"level":60.7,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":1.54,"right":9,"left":7,"total":16},{"from":1.54,"to":2.56,"right":8.5,"left":6.5,"total":15}],"covers":[{"from":0.3,"to":0.385,"len":85,"openings":1,"syphon":"ــ","pipes":1}],"rehab":[],"shift":"ب"},{"id":23,"name":"العصارة","length":1.4,"source":"الحامدية ( 0.350 )","area":300.0,"degree":4,"structures":null,"ornik":[{"from":"الفم","to":1.4,"width":1,"level":60.7,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":1.4,"right":6,"left":6,"total":12}],"covers":[{"from":"الفم","to":0.04,"len":40,"openings":1,"syphon":"ــ","pipes":1}],"rehab":[],"shift":"ب"},{"id":24,"name":"فرع 1 المنشاة","length":2.0,"source":"البلينا ( 43.300 )","area":300.0,"degree":3,"structures":null,"ornik":[{"from":"الفم","to":2,"width":1,"level":60.9,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":0.96,"right":7,"left":7,"total":14},{"from":0.96,"to":2,"right":6.5,"left":6.5,"total":13}],"covers":[],"rehab":[],"shift":"ب"},{"id":25,"name":"فرع 2 المنشاة","length":2.0,"source":"البلينا ( 43.850 )","area":480.0,"degree":3,"structures":null,"ornik":[{"from":"الفم","to":2,"width":1.5,"level":60.1,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":0.96,"right":7,"left":7,"total":14},{"from":0.96,"to":2,"right":6.5,"left":6.5,"total":13}],"covers":[],"rehab":[],"shift":"ب"},{"id":26,"name":"فرع 3 المنشاة","length":0.55,"source":"البلينا ( 43.850 )","area":165.0,"degree":3,"structures":null,"ornik":[{"from":"الفم","to":0.55,"width":1,"level":60.8,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":0.55,"right":6,"left":6,"total":12}],"covers":[],"rehab":[],"shift":"ب"},{"id":27,"name":"فرع 4 المنشاة","length":0.34,"source":"البلينا ( 44.400 )","area":100.0,"degree":3,"structures":null,"ornik":[{"from":"الفم","to":0.34,"width":1,"level":61.05,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":0.34,"right":6,"left":6,"total":12}],"covers":[],"rehab":[],"shift":"ب"},{"id":28,"name":"فرع 5 المنشاة","length":2.0,"source":"البلينا ( 45.060 )","area":700.0,"degree":3,"structures":null,"ornik":[{"from":"الفم","to":0.5,"width":2,"level":60.8,"slope":10,"sides":"1/1"},{"from":0.5,"to":2,"width":1,"level":60.7,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":0.75,"right":7,"left":7,"total":14},{"from":0.75,"to":2,"right":6,"left":6,"total":12}],"covers":[],"rehab":[],"shift":"ب"},{"id":29,"name":"فرع مواس","length":1.0,"source":"فرع 5 المنشاة ( 0.750 )","area":220.0,"degree":4,"structures":null,"ornik":[{"from":"الفم","to":1,"width":1,"level":60.79,"slope":5,"sides":"1/1"}],"exprop":[],"covers":[],"rehab":[],"shift":"ب"},{"id":30,"name":"فرع 6 المنشاة","length":1.4,"source":"البلينا ( 45.500 )","area":350.0,"degree":3,"structures":null,"ornik":[{"from":"الفم","to":1.4,"width":1,"level":60.89,"slope":10,"sides":"1/1"}],"exprop":[],"covers":[],"rehab":[],"shift":"ب"},{"id":31,"name":"العنبرية","length":12.5,"source":"البلينا ( 42.715 )","area":9600.0,"degree":3,"structures":"حجز 4.200 / 9.950                    سحارة ك 1.800","ornik":[{"from":"الفم","to":2.15,"width":6,"level":60.2,"slope":5,"sides":"1/1"},{"from":2.15,"to":4.15,"width":5,"level":60.1,"slope":5,"sides":"1/1"},{"from":4.15,"to":9.95,"width":3,"level":60,"slope":0,"sides":"1/1"},{"from":9.95,"to":12.5,"width":2,"level":59.7,"slope":5,"sides":"1/1"}],"exprop":[{"from":"الفم","to":2.65,"right":17,"left":19,"total":36},{"from":2.65,"to":4.12,"right":15,"left":25,"total":40},{"from":4.12,"to":5.25,"right":9.5,"left":11.5,"total":21},{"from":5.25,"to":9.95,"right":9,"left":11,"total":20},{"from":9.95,"to":12.5,"right":8,"left":10,"total":18}],"covers":[],"rehab":[],"shift":"ب"},{"id":32,"name":"الشمندي","length":2.23,"source":"العنبرية ( 2.430 )","area":400.0,"degree":4,"structures":null,"ornik":[{"from":"الفم","to":2.23,"width":1,"level":60.7,"slope":10,"sides":"1/1"}],"exprop":[],"covers":[],"rehab":[],"shift":"ب"},{"id":33,"name":"ترعة الحاكمي","length":9.0,"source":"العنبرية ( 2.000 )","area":3900.0,"degree":4,"structures":"حجز 6.000","ornik":[{"from":"الفم","to":3.9,"width":4,"level":6.3,"slope":5,"sides":"1/1"},{"from":3.9,"to":6,"width":3.5,"level":60.12,"slope":5,"sides":"1/1"},{"from":6,"to":6.69,"width":3,"level":59.9,"slope":10,"sides":"1/1"},{"from":6.69,"to":9,"width":2,"level":58.8,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":3.45,"right":13,"left":6,"total":19},{"from":3.45,"to":4.6,"right":13,"left":15,"total":28},{"from":4.6,"to":5.85,"right":13,"left":6,"total":19},{"from":5.85,"to":6.27,"right":13,"left":15,"total":28},{"from":6.27,"to":7.08,"right":8.5,"left":10.5,"total":19},{"from":7.08,"to":7.65,"right":7.5,"left":9.5,"total":17},{"from":7.65,"to":9,"right":6.5,"left":8.5,"total":15}],"covers":[{"from":7,"to":7.07,"len":70,"openings":1,"syphon":"ــ","pipes":1.5}],"rehab":[],"shift":"ب"},{"id":34,"name":"فرع الحاكمي","length":1.05,"source":"الحاكمي ( 2.400 )","area":400.0,"degree":5,"structures":null,"ornik":[{"from":"الفم","to":1.05,"width":1,"level":60.4,"slope":10,"sides":"1/1"}],"exprop":[{"from":"الفم","to":1.05,"right":6.5,"left":6.5,"total":13}],"covers":[],"rehab":[],"shift":"ب"},{"id":35,"name":"فرع 2 الحاكمي","length":1.0,"source":"الحاكمي ( 4.270
